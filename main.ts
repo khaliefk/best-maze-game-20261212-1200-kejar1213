@@ -22,6 +22,21 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// BLOOMPATH preflight: fail before copying anything if the entry page is
+// missing or the screenshot set is outside the 3-to-4 range the kit allows,
+// so a broken hand-in is caught here instead of at dossier time.
+const entryPage = join(here, 'game', 'index.html');
+if (!existsSync(entryPage)) {
+  throw new Error(`BLOOMPATH: ${entryPage} is missing; game/index.html is the page the browser opens`);
+}
+const shotsDir = join(here, 'screenshots');
+const shotNames = existsSync(shotsDir)
+  ? readdirSync(shotsDir).filter((name) => !name.startsWith('.')).sort()
+  : [];
+if (shotNames.length < 3 || shotNames.length > 4) {
+  throw new Error(`BLOOMPATH: screenshots/ holds ${shotNames.length} files (${shotNames.join(', ') || 'none'}); expected 3 or 4, first by name is the cover`);
+}
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
