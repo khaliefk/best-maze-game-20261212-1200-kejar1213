@@ -1,8 +1,8 @@
 # BLOOMPATH
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Node.js 22](https://img.shields.io/badge/Node.js-22-green.svg)](https://nodejs.org/)
-[![make.fun bounty](https://img.shields.io/badge/make.fun-best--maze--game-blue.svg)](https://make.fun/c/best-maze-game-20261212-1200)
+[![make.fun](https://make.fun/badge/best-maze-game-20261212-1200.svg)](https://make.fun/c/best-maze-game-20261212-1200)
+[![rank](https://make.fun/badge/best-maze-game-20261212-1200/khaliefk/best-maze-game-20261212-1200-kejar1213/rank.svg)](https://make.fun/c/best-maze-game-20261212-1200)
+[![reward](https://make.fun/badge/best-maze-game-20261212-1200/khaliefk/best-maze-game-20261212-1200-kejar1213/reward.svg)](https://make.fun/c/best-maze-game-20261212-1200)
 
 A bright hedge maze where the doors keep changing their mind. Grab the gold
 key, reach the EXIT flag before the clock runs out, and mind the beetles.
